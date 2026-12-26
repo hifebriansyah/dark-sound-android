@@ -15,8 +15,8 @@ mkdir -p build/gen build/classes build/dex
 "$BT/aapt2" link -o build/unsigned.apk -I "$PLATFORM" --manifest AndroidManifest.xml -A assets build/res.zip --java build/gen
 
 javac --release 8 -classpath "$PLATFORM" -d build/classes \
-  build/gen/id/situs/gelap/R.java \
-  src/id/situs/gelap/*.java
+  build/gen/id/situs/darksound/R.java \
+  src/id/situs/darksound/*.java
 
 "$BT/d8" --lib "$PLATFORM" --output build/dex $(find build/classes -name '*.class')
 
@@ -28,14 +28,14 @@ PY
 
 "$BT/zipalign" -f -p 4 build/unsigned.apk build/aligned.apk
 
-KS="$HOME/.android/gelap-debug.keystore"
+KS="$HOME/.android/dark-sound-debug.keystore"
 mkdir -p "$HOME/.android"
 if [ ! -f "$KS" ]; then
-  keytool -genkeypair -v -keystore "$KS" -storepass android -alias gelap -keypass android \
-    -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Gelap" >/dev/null 2>&1
+  keytool -genkeypair -v -keystore "$KS" -storepass android -alias darksound -keypass android \
+    -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Dark Sound" >/dev/null 2>&1
 fi
 
-"$BT/apksigner" sign --ks "$KS" --ks-pass pass:android --key-pass pass:android --out "$PROJ/gelap.apk" build/aligned.apk
-"$BT/apksigner" verify "$PROJ/gelap.apk"
-ls -lh "$PROJ/gelap.apk"
-echo "Built gelap.apk"
+"$BT/apksigner" sign --ks "$KS" --ks-pass pass:android --key-pass pass:android --out "$PROJ/dark-sound.apk" build/aligned.apk
+"$BT/apksigner" verify "$PROJ/dark-sound.apk"
+ls -lh "$PROJ/dark-sound.apk"
+echo "Built dark-sound.apk"

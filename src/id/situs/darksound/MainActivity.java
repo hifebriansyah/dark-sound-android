@@ -1,4 +1,4 @@
-package id.situs.gelap;
+package id.situs.darksound;
 
 import android.app.Activity;
 import android.hardware.Sensor;
@@ -40,7 +40,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         s.setDomStorageEnabled(true); // the last scores
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setTextZoom(100);
-        web.addJavascriptInterface(new Shell(), "GelapShell");
+        web.addJavascriptInterface(new Shell(), "DarkSoundShell");
         setContentView(web);
         hideSystemBars();
         web.loadUrl("file:///android_asset/index.html");
@@ -115,7 +115,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         last = e.timestamp;
         if (e.timestamp - told < 15_000_000L) return;
         told = e.timestamp;
-        web.evaluateJavascript(String.format(Locale.ROOT, "window.gelapTurn&&gelapTurn(%.2f)", heading), null);
+        web.evaluateJavascript(String.format(Locale.ROOT, "window.darkSoundTurn&&darkSoundTurn(%.2f)", heading), null);
     }
 
     @Override
